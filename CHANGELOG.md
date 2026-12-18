@@ -1,5 +1,11 @@
 # @read-frog/extension
 
+## 1.70.1
+
+### Patch Changes
+
+- [#2787](https://github.com/mengxi-ream/read-frog/pull/2787) [`2d279c7`](https://github.com/mengxi-ream/read-frog/commit/2d279c788302a1690767e9848f492e8147adb0fa) Thanks [@mengxi-ream](https://github.com/mengxi-ream)! - fix(chat): read the book in the readfrog.app ebook reader. Chat used to see only the reader's controls around the book and said it couldn't read the page; it now reads the chapter you have open.
+
 ## 1.70.0
 
 ### Minor Changes
