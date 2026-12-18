@@ -1,10 +1,22 @@
 {
-  "extends": "./.wxt/tsconfig.json",
   "compilerOptions": {
-    "incremental": true,
-    "tsBuildInfoFile": "./.wxt/tsconfig.typecheck.tsbuildinfo",
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "jsx": "react-jsx",
-    "allowImportingTsExtensions": true
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": false,
+    "types": ["node", "vitest/globals", "vite/client"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "exclude": ["repos"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist", "dist-web"]
 }

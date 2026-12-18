@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.read-frog
+public_slug: read-frog
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: Read Frog
+    summary: Local-first bilingual immersive reader with inline, split, and hover-reveal modes, click-to-save vocabulary bank, spaced-repetition flashcards, CSV/Anki export, on-demand AI translator & grammar explainer, and cross-app vocabulary integration.
+  zh:
+    display_name: Read Frog 陪读蛙
+    summary: 本地优先的双语沉浸式阅读与语言习得工作室，支持段落双语对照、分栏与原文悬停模式、点击划词入库、间隔重复闪卡复习、CSV/Anki TSV 导出、按需 AI 双语翻译与语法精讲，以及跨应用词汇库联动。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: translator
+    capability_contract: text.generate
+    label: AI Bilingual Translator & Deep Explainer
+    description: Translates articles or pasted passages paragraph-by-paragraph with contextual vocabulary extraction, and explains syntax, idioms, tone, and register for highlighted sentences.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4470
+  web:
+    command: pnpm run dev:web
+    local_port: 4470
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Mengxi and Read Frog contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/read-frog
+  support_url: https://github.com/nimiplatform/read-frog/issues
