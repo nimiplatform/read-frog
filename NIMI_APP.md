@@ -29,4 +29,4 @@ Read foreign articles with paired bilingual translations, save unfamiliar words 
 
 - Because Read Frog runs as a standalone Nimi web app rather than a browser extension, it reads articles you browse in the library or paste/import as text or Markdown instead of injecting scripts into third-party browser tabs or video subtitles.
 - AI translations and grammar explanations are generated on demand by your configured Nimi model and can occasionally miss regional slang or literary subtlety—verify critical translations against authoritative dictionaries.
-- Adapted from the GPL-3.0-licensed [Read Frog](https://github.com/mengxi-ream/read-frog) project by Mengxi and contributors. Report Nimi adaptation issues at [nimiplatform/read-frog](https://github.com/nimiplatform/read-frog/issues).
+- Adapted from the GPL-3.0-licensed [Read Frog](https://github.com/mengxi-ream/read-frog) project by Mengxi and contributors. Report Nimi adaptation issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).
